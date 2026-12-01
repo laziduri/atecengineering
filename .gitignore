@@ -5,3 +5,6 @@ hero-concepts/
 # Local tooling and OS files
 .claude/
 .DS_Store
+
+# Unused image kept locally
+assets/about-end.jpg
