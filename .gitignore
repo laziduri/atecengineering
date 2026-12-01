@@ -1,0 +1,7 @@
+# Working renders and source images (not used by the site)
+hero-concepts/
+/*.png
+
+# Local tooling and OS files
+.claude/
+.DS_Store
