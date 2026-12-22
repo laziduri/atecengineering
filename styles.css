@@ -869,3 +869,16 @@ html.is-loaded .page-head__media img { opacity: 1; transform: none; }
   .logo-marquee .marquee__track { gap: 56px; animation-duration: 50s; }
   .client-logo { height: 40px; max-width: 140px; }
 }
+
+/* Logo carousel refinements: centred heading, even slots, no hover colour, never pauses */
+.section--clients .section-head { display: block; text-align: center; max-width: 760px; margin: 0 auto 56px; }
+.section--clients .section-head .h2 { max-width: none; margin: 0 auto; }
+.section--clients .section-head .lead { margin: 18px auto 0; max-width: 56ch; }
+.logo-marquee .marquee__track { gap: 56px; }
+.client-logo, .client-logo:hover { width: 168px; height: 56px; max-width: none; object-fit: contain; filter: grayscale(1); opacity: .7; }
+.logo-marquee:hover .marquee__track { animation-play-state: running; }
+@media (max-width: 600px) {
+  .section--clients .section-head { margin-bottom: 40px; }
+  .logo-marquee .marquee__track { gap: 36px; }
+  .client-logo, .client-logo:hover { width: 128px; height: 44px; }
+}
