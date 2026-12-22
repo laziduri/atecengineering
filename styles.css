@@ -857,3 +857,15 @@ html.is-loaded .page-head__media img { opacity: 1; transform: none; }
   .plist__row--head { display: none; }
 }
 @media (max-width: 600px) { .clients { grid-template-columns: repeat(2, 1fr); } .client { height: 92px; } }
+
+/* ===== Client logo carousel (home + about) ===== */
+.section--clients { padding-bottom: 104px; }
+.section--clients .section-head { margin-bottom: 48px; }
+.logo-marquee { padding: 8px 0; }
+.logo-marquee .marquee__track { gap: 88px; align-items: center; animation-duration: 70s; }
+.client-logo { height: 52px; width: auto; max-width: 190px; object-fit: contain; flex: none; filter: grayscale(1); opacity: .7; transition: filter .4s ease, opacity .4s ease; }
+.client-logo:hover { filter: none; opacity: 1; }
+@media (max-width: 600px) {
+  .logo-marquee .marquee__track { gap: 56px; animation-duration: 50s; }
+  .client-logo { height: 40px; max-width: 140px; }
+}

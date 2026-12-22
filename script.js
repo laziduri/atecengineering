@@ -130,8 +130,8 @@ const spy = new IntersectionObserver(entries => {
 sections.forEach(s => spy.observe(s));
 
 // ---------- Marquee ----------
-const track = document.getElementById('marqueeTrack');
-if (track) track.innerHTML += track.innerHTML;
+// duplicate each carousel's content so it loops seamlessly
+document.querySelectorAll('.marquee__track').forEach(t => { t.innerHTML += t.innerHTML; });
 
 // ---------- Split text into masked words, staggered per line ----------
 function splitText(el) {
