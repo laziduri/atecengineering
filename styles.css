@@ -801,3 +801,20 @@ html.is-loaded .page-head__media img { opacity: 1; transform: none; }
 .page-head--contact-photo::after { background:
   linear-gradient(90deg, rgba(8,18,34,.86) 0%, rgba(8,18,34,.6) 40%, rgba(8,18,34,.1) 75%),
   linear-gradient(0deg, rgba(8,18,34,.55) 0%, rgba(8,18,34,0) 45%); }
+
+/* ===== Crane logo from the name card ===== */
+.brand { gap: 10px; align-items: center; }
+.brand__logo { width: 54px; height: auto; flex: none; overflow: visible; }
+.brand__logo .logo-hook { stroke: var(--amber); }
+.brand__word { font-weight: 800; letter-spacing: -0.02em; }
+.footer .brand__logo { width: 60px; }
+@media (max-width: 600px) { .brand__logo { width: 46px; } }
+
+.preloader__logo { width: 84px; height: auto; color: var(--navy); overflow: visible; }
+.preloader__logo .logo-hook { stroke: var(--amber); }
+.preloader__logo { opacity: 0; transform: translateY(10px); animation: logoIn .9s var(--ease) .1s forwards; }
+@keyframes logoIn { to { opacity: 1; transform: none; } }
+
+/* Manpower Solutions now has four cards: two by two */
+.services--two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 600px) { .services--two { grid-template-columns: 1fr; } }

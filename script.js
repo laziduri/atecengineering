@@ -390,3 +390,26 @@ document.querySelectorAll('[data-reviews]').forEach(box => {
   });
   show(0);
 });
+
+// ---------- Enquiry forms: open an email to the new inbox, with the old inbox copied in ----------
+const ENQUIRY_TO = 'enquiry@atecengrg.com';
+const ENQUIRY_CC = 'atec.engrg@hotmail.com';
+document.querySelectorAll('form[data-enquiry]').forEach(form => {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const lines = [];
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      const value = (el.value || '').trim();
+      if (!value) return;
+      const label = el.id && form.querySelector(`label[for="${el.id}"]`);
+      lines.push(`${label ? label.textContent.trim() : (el.name || el.id || 'Field')}: ${value}`);
+    });
+    const nameField = form.querySelector('#c-name, #f-name');
+    const name = nameField ? nameField.value.trim() : '';
+    const subject = `Manpower enquiry${name ? ' from ' + name : ''}`;
+    const body = lines.join('\n') + '\n\nSent from the ATEC website';
+    window.location.href = `mailto:${ENQUIRY_TO}?cc=${encodeURIComponent(ENQUIRY_CC)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn && btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.textContent = 'Opening your email app… ';
+  });
+});
